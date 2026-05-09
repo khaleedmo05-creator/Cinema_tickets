@@ -1,0 +1,24 @@
+﻿using Microsoft.AspNetCore.Identity.UI.Services;
+using System.Net;
+using System.Net.Mail;
+
+namespace Cinema_tickets.Utilities
+{
+    public class EmailSender : IEmailSender
+    {
+        public Task SendEmailAsync(string email, string subject, string htmlMessage)
+        {
+            var client = new SmtpClient("smtp.gmail.com", 587)
+            {
+                EnableSsl = true,
+                UseDefaultCredentials = false,
+                Credentials = new NetworkCredential("khaleedmo05@gmail.com", "exsl aidv lhjb zwgv")
+            };
+            var mail = new MailMessage(from: "khaleedmo05@gmail.com", to: email, subject, htmlMessage)
+            {
+                IsBodyHtml = true
+            };
+            return client.SendMailAsync(mail);
+        }
+    }
+}

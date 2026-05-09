@@ -2,6 +2,9 @@ using Cinema_tickets.Repository;
 using Cinema_tickets.Data;
 using Cinema_tickets.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Cinema_tickets.Utilities;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace Cinema_Ticket_Bocking
 {
@@ -23,13 +26,20 @@ namespace Cinema_Ticket_Bocking
             {
                 options.UseSqlServer(connectionString);
             });
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => {
+            options.User.RequireUniqueEmail = true;
+            options.SignIn.RequireConfirmedEmail = true;
+            }).AddEntityFrameworkStores<ApplicationDbContext>()
+            .AddDefaultTokenProviders();
 
             builder.Services.AddScoped<IRepository<Category>, Repositories<Category>>();
             builder.Services.AddScoped<IRepository<Movie>, Repositories<Movie>>();
             builder.Services.AddScoped<IRepository<Cinema>, Repositories<Cinema>>();
+            builder.Services.AddScoped<IRepository<ApplicationUserOTP>, Repositories<ApplicationUserOTP>>();  
             builder.Services.AddScoped<IRepository<Actors>, Repositories<Actors>>();
             builder.Services.AddScoped<IRepository<Book>, Repositories<Book>>();
             builder.Services.AddScoped<IRepository<User>, Repositories<User>>();
+            builder.Services.AddTransient<IEmailSender, EmailSender>();
 
 
             var app = builder.Build();
@@ -50,7 +60,7 @@ namespace Cinema_Ticket_Bocking
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{area=Admin}/{controller=Category}/{action=Index}/{id?}")
+                pattern: "{area=Identity}/{controller=Account}/{action=Register}/{id?}")
                 .WithStaticAssets();
 
             app.Run();

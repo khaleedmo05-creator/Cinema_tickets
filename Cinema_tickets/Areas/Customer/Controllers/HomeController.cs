@@ -8,7 +8,7 @@ using static System.Net.WebRequestMethods;
 
 namespace Cinema_tickets.Areas.Custmer.Controllers
 {
-    [Area("Custmer")]
+    [Area("Customer")]
     public class HomeController : Controller
     {
         //ApplicationDbContext _context = new ApplicationDbContext();
@@ -30,7 +30,7 @@ namespace Cinema_tickets.Areas.Custmer.Controllers
         {
             return View();
         }
-        public async Task<IActionResult> Custmers(FilterMovieVM filter)
+        public async Task<IActionResult> Customers(FilterMovieVM filter)
         {
             filter.Page = filter.Page <= 0 ? 1 : filter.Page;
 

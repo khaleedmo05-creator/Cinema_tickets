@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Cinema_tickets.Areas.Custmer.Controllers
 {
-    [Area("Custmer")]
+    [Area("Customer")]
     public class BookingController : Controller
     {
         //ApplicationDbContext _context;//= new ApplicationDbContext();
